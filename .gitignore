@@ -11,3 +11,4 @@ gnodev.log
 .gno/
 node_modules/
 .DS_Store
+scripts/video/_work/

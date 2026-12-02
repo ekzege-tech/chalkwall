@@ -3,25 +3,14 @@
 **Deadline: 18 Dec 2026, 11:00 Asia/Vladivostok** (= 18 Dec 2026, 01:00 UTC). Aim to submit by 17 Dec.
 DoraHacks account: `@nikynik6`. Page: https://dorahacks.io/hackathon/gnome-tavern/detail
 
-## 1. Fund the deployer and deploy to the Onyx testnet (≈10 min)
+## 1. Testnet deployment: DONE (Onyx, `onyx-1`)
 
-The faucet needs an hCaptcha, so this step needs a human.
-
-- Deployer address (testnet-only key, created for this project): `g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d`
-- The key is stored outside the repo in `../.secrets/gnokey` (key name `questhall-deployer`, passphrase in `../.secrets/keypass`, recovery output in `../.secrets/key-creation-output.txt`). Never commit these files.
-
-1. Open https://faucet.gno.land, choose **Onyx Faucet**, paste the address, request **100 GNOT**, and solve the captcha.
-2. Check the balance:
-   `gnokey query bank/balances/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d -remote https://rpc.onyx.testnets.gno.land:443`
-3. Deploy (one command, run from `chalkwall/`):
-   ```bash
-   KEY=questhall-deployer GNOKEY_HOME=../.secrets/gnokey PASSWORD_FILE=../.secrets/keypass ./scripts/deploy-testnet.sh
-   ```
-   Expected cost: about 10 GNOT of deposit for `pixelgrid` plus about 8 GNOT for `chalkwall`, plus gas.
-4. Open https://onyx.testnets.gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v1. If it isn't live after a minute, check https://gpas.latest.testnets.gno.land/?path=gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v1
-5. Paint a few real pixels from Adena (and ask friends to) so the live wall isn't empty. Write down one tx hash.
-
-*Alternative:* to deploy from your own Adena account, run `./scripts/retarget-namespace.sh <your g1 address>`, then `gno test ./...`, then deploy with your key. A path like `gno.land/r/nikynik6/...` isn't possible yet: username namespaces aren't open, and only address namespaces are permissionless.
+- Live URL: https://onyx.testnets.gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v1
+- Realm: `gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v1`, deploy tx `dQNHGFmjGBfXEvPTmcVhlpEnuRK3m714XXYVpWJv7W8=`
+- Package: `gno.land/p/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/pixelgrid/v1`, deploy tx `ocyfsjGpdDgodKPj5/4KIe66qOL+qphGzYu6uSdHCkc=`
+- The deployer key stays outside the repo in `../.secrets/` (never commit it).
+- The live wall already has an inaugural pixel-art mug painted on-chain. Before submitting, paint a couple of pixels from Adena yourself so there is activity from a second address.
+- If the page ever 404s right after a redeploy, wait a minute: the testnet enables packages after review. Status: https://gpas.latest.testnets.gno.land/?path=gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v1
 
 ## 2. Push to GitHub (≈5 min)
 
@@ -34,9 +23,9 @@ git remote add origin https://github.com/nikynik6/chalkwall.git && git push -u o
 
 Check that `.secrets/` and `.devkeys/` are **not** in the repo (they live outside it, and `.gitignore` covers them as well).
 
-## 3. Record the demo video (≈20 min)
+## 3. Demo video
 
-Follow `DEMO_SCRIPT.md` (about 2.5 min). Upload it to YouTube (unlisted) or Loom.
+A ready captioned video is at `docs/chalkwall-demo.mp4` (about 2 min, silent with captions). Upload it to YouTube (unlisted) or Loom and paste the link, or record your own narrated version from `DEMO_SCRIPT.md`.
 
 ## 4. DoraHacks BUIDL form
 
@@ -50,7 +39,7 @@ Follow `DEMO_SCRIPT.md` (about 2.5 min). Upload it to YouTube (unlisted) or Loom
 | Package path | `gno.land/p/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/pixelgrid/v1` |
 | GitHub | `https://github.com/nikynik6/chalkwall` |
 | Demo video | YouTube/Loom link |
-| Deploy tx hash | from step 1 (optional, but nice to include) |
+| Deploy tx hashes | realm `dQNHGFmjGBfXEvPTmcVhlpEnuRK3m714XXYVpWJv7W8=`, package `ocyfsjGpdDgodKPj5/4KIe66qOL+qphGzYu6uSdHCkc=` |
 | Description | Paste the first sections of README.md ("Why it's fun…" + "How it works") |
 | Images | `docs/screenshots/01-home.png`, `02-tile-editor.png`, `06-gallery.png` |
 | Gnoland message / wallet | your g1 address for the prize, the same one you'll use for KYC |

@@ -1,0 +1,9 @@
+# Mini mug for the live inaugural piece (62 px). First line: originX originY
+26 29
+.111111.....
+11111111....
+44444444111.
+44444444..1.
+44444444..1.
+44444444111.
+44444444....

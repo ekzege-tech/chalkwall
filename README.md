@@ -14,7 +14,10 @@ There is no frontend, indexer or backend. The whole app is one realm's `Render()
 |---|---|
 | Realm | `gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v1` |
 | Package | `gno.land/p/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/pixelgrid/v1` |
-| Testnet (Onyx, `onyx-1`) | https://onyx.testnets.gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v1 *(see [Deploy](#deploy-to-the-testnet))* |
+| **Live on Onyx testnet (`onyx-1`)** | **https://onyx.testnets.gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v1** |
+| Deploy tx, package | `ocyfsjGpdDgodKPj5/4KIe66qOL+qphGzYu6uSdHCkc=` |
+| Deploy tx, realm | `dQNHGFmjGBfXEvPTmcVhlpEnuRK3m714XXYVpWJv7W8=` |
+| Demo video | [`docs/chalkwall-demo.mp4`](docs/chalkwall-demo.mp4) (about 1:55, captioned) |
 | Toolchain verified | gno / gnodev / gnokey **v1.8.0-rc.1** (the version Onyx runs) |
 
 ![Home](docs/screenshots/01-home.png)
@@ -26,7 +29,7 @@ There is no frontend, indexer or backend. The whole app is one realm's `Render()
 - **It's composable.** Other realms can embed the live wall (`WallImage(scale)`), read it (`PixelAt`, `PainterOf`, `InkOf`, `Stats`), or paint through it. A calling realm gets its own ink well, so you can build bots, games or DAO-driven murals on top.
 - **It ships a reusable package.** `pixelgrid` has no dependencies and contains tiled canvas storage, an SVG renderer, a block-time token bucket and compact per-pixel provenance. Any realm can import it.
 
-## Screenshots (local gnodev, real transactions)
+## Screenshots (local gnodev unless marked live)
 
 | Tile editor: click a square → signed tx | Pre-filled `Paint` transaction |
 |---|---|
@@ -154,12 +157,21 @@ All tests run on the real `gno` binary at v1.8.0-rc.1, and `gno lint ./...` is c
 
 ## Deploy to the testnet
 
-The Onyx faucet needs an hCaptcha, so it has to be funded by a human:
+Both packages are live on Onyx (`onyx-1`), deployed from a testnet-only key with `scripts/deploy-testnet.sh`:
 
-1. Open https://faucet.gno.land, choose **Onyx**, paste the deployer address, and request 100 GNOT. A deploy locks about 18 GNOT of storage deposit.
-2. Run `KEY=<key> ./scripts/deploy-testnet.sh`. It deploys `pixelgrid`, then `chalkwall`, and prints the live URL.
+| Package | Path | Tx hash |
+|---|---|---|
+| `pixelgrid` | `gno.land/p/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/pixelgrid/v1` | `ocyfsjGpdDgodKPj5/4KIe66qOL+qphGzYu6uSdHCkc=` |
+| `chalkwall` | `gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v1` | `dQNHGFmjGBfXEvPTmcVhlpEnuRK3m714XXYVpWJv7W8=` |
 
-To deploy under a different address (for example your Adena wallet), first run `./scripts/retarget-namespace.sh g1…` and `gno test ./...`. Username namespaces such as `gno.land/r/<name>` are not open yet. Anyone can deploy under their address namespace.
+The inaugural mug on the live wall was painted with `scripts/paint-art-live.sh`, which waits for ink to refill between strokes. Package admission status: https://gpas.latest.testnets.gno.land/?path=gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v1
+
+To deploy your own copy under another address (the Onyx faucet needs an hCaptcha, so fund it by hand at https://faucet.gno.land):
+
+1. `./scripts/retarget-namespace.sh g1…` and `gno test ./...`
+2. `KEY=<key> ./scripts/deploy-testnet.sh`
+
+Username namespaces such as `gno.land/r/<name>` are not open yet. Anyone can deploy under their address namespace.
 
 ## Roadmap (Builder Retention milestones)
 
