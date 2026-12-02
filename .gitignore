@@ -1,0 +1,13 @@
+# Keys and secrets: never commit
+.secrets/
+.devkeys/
+*.mnemonic
+*.key
+keypass
+*.info
+# local tooling / logs
+gnodev.log
+*.log
+.gno/
+node_modules/
+.DS_Store
