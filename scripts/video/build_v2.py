@@ -76,7 +76,7 @@ d.rectangle([108, 88, 1012, 992], outline=GOLD, width=4)
 d.text((1100, 230), "The live wall", font=font(70, True), fill=CHALK)
 for i, t in enumerate(["64×64 pixels, 9 chalk colors", "16 tiles, 1 ink per pixel", "Ink refills every 20 s, capped at 24", "Every pixel remembers its painter"]):
     d.rectangle([1100, 360 + i * 90 + 18, 1116, 360 + i * 90 + 34], fill=GOLD); d.text((1145, 360 + i * 90), t, font=font(42), fill=CHALK)
-im.save(P("wallcard.png")); seq("c_wallcard", [(P("wallcard.png"), 5.5)], "The live v2 wall on Onyx: the top of the pixel mug so far")
+im.save(P("wallcard.png")); seq("c_wallcard", [(P("wallcard.png"), 5.5)], "The live v2 wall on Onyx: the full pixel mug, painted by real transactions")
 
 # ---- tile editor
 pan("d_tile", P("tile_c2_full.png"), 8, 0, 900, "Open a tile: every square is a ready-to-sign Paint transaction")
