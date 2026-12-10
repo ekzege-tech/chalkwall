@@ -12,11 +12,13 @@ There is no frontend, indexer or backend. The whole app is one realm's `Render()
 
 | | |
 |---|---|
-| Realm | `gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v1` |
+| Realm (v2, current) | `gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v2` |
 | Package | `gno.land/p/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/pixelgrid/v1` |
-| **Live on Onyx testnet (`onyx-1`)** | **https://onyx.testnets.gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v1** |
+| **Live on Onyx testnet (`onyx-1`)** | **https://onyx.testnets.gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v2** |
 | Deploy tx, package | `ocyfsjGpdDgodKPj5/4KIe66qOL+qphGzYu6uSdHCkc=` |
-| Deploy tx, realm | `dQNHGFmjGBfXEvPTmcVhlpEnuRK3m714XXYVpWJv7W8=` |
+| Deploy tx, realm v2 | `hjP0pBior9Jkv1MDdevV1sh+c7mtuCbXu0yD7LsVYMA=` |
+| Example realm built on top | [`chalkbot/v1`](https://onyx.testnets.gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkbot/v1), deploy tx `PpJLSQgUhYyVhgHgi2FsBGv6Lj9uEt23mu1jEEmxFdo=` |
+| Previous version (v1, still live) | [`chalkwall/v1`](https://onyx.testnets.gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v1), deploy tx `dQNHGFmjGBfXEvPTmcVhlpEnuRK3m714XXYVpWJv7W8=` |
 | Demo video | [`docs/chalkwall-demo.mp4`](docs/chalkwall-demo.mp4) (about 1:55, captioned) |
 | Toolchain verified | gno / gnodev / gnokey **v1.8.0-rc.1** (the version Onyx runs) |
 
@@ -28,6 +30,13 @@ There is no frontend, indexer or backend. The whole app is one realm's `Render()
 - **It's a shared, social canvas.** Anyone can make a mark, see who painted each pixel, climb the leaderboard, and watch finished seasons get frozen into an on-chain gallery.
 - **It's composable.** Other realms can embed the live wall (`WallImage(scale)`), read it (`PixelAt`, `PainterOf`, `InkOf`, `Stats`), or paint through it. A calling realm gets its own ink well, so you can build bots, games or DAO-driven murals on top.
 - **It ships a reusable package.** `pixelgrid` has no dependencies and contains tiled canvas storage, an SVG renderer, a block-time token bucket and compact per-pixel provenance. Any realm can import it.
+
+## New in v2
+
+- **Season NFTs (GRC721).** When the keeper closes a season, the frozen wall is minted as an NFT (`CHALK` #season) in a `p/nt/grc721` ledger and sent to that season's **top painter**. Holders move it with `TransferSeason(to, n)`, and wallets, indexers and other realms read it through `NFT()` (a read-only GRC721 teller) or `SeasonOwner(n)`. The season page and the gallery show who holds each piece, so painting more now has a visible reward.
+- **`Line` and `Rect` tools.** One transaction draws a straight line or a filled rectangle (up to 16 pixels, 1 ink each, all-or-nothing). The home page has a `<gno-form>` for each, so you no longer have to hand-write pixel lists.
+- **`chalkbot/v1`, a realm that builds on Chalkwall.** It imports `chalkwall/v2`, paints with **its own ink well** (anyone can call `Tick`, the bot's ink is spent), and embeds the live wall with `WallImage`. This is the composability story running on-chain.
+- Tests: 22 realm tests for v2 (up from 17), 25 for `pixelgrid`, 2 for `chalkbot`. `gno lint` is clean.
 
 ## Screenshots (local gnodev unless marked live)
 
@@ -45,7 +54,7 @@ The art in the screenshots (mug, gnome, "HI") was painted by 29 different local 
                     gnoweb (browser)                         other realms
                          │  Render(path)                          │ PixelAt / WallImage / Paint
                          ▼                                        ▼
- ┌──────────────── r/…/chalkwall/v1 (realm) ──────────────────────────────┐
+ ┌──────────────── r/…/chalkwall/v2 (realm) ──────────────────────────────┐
  │ Paint(x,y,c) · Stroke("x,y,c;…") · CloseSeason(title)  [crossing]      │
  │  ├─ validate all pixels first (all-or-nothing)                         │
  │  ├─ ink: per-address token bucket, 24 max, +1 per 20 s of block time   │
@@ -87,7 +96,7 @@ On the wall's home page:
 From the CLI:
 
 ```bash
-gnokey maketx call -pkgpath gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v1 \
+gnokey maketx call -pkgpath gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v2 \
   -func Paint -args 12 -args 14 -args 4 \
   -gas-fee 1000000ugnot -gas-wanted 20000000 -broadcast \
   -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 YOURKEY
@@ -104,7 +113,12 @@ Palette: `0` ⬛ Slate (erase) · `1` ⬜ Chalk White · `2` 🟥 Brick Red · `
 |---|---|---|
 | `Paint(cur, x, y, color)` | tx | paint one pixel, 1 ink |
 | `Stroke(cur, "x,y,c;…")` | tx | up to 16 pixels, 1 ink each, all-or-nothing |
-| `CloseSeason(cur, title)` | tx (keeper) | archive the wall to the gallery and start a blank season |
+| `Line(cur, x0, y0, x1, y1, color)` | tx | straight line, up to 16 pixels |
+| `Rect(cur, x0, y0, x1, y1, color)` | tx | filled rectangle, up to 16 pixels |
+| `CloseSeason(cur, title)` | tx (keeper) | archive the wall to the gallery, mint the Season NFT to the top painter, start a blank season |
+| `TransferSeason(cur, to, n)` | tx (holder) | send Season NFT #n to another address |
+| `SeasonOwner(n) address` | read | holder of Season NFT #n |
+| `NFT() grc721.Teller` | read | read-only GRC721 view of the `CHALK` collection |
 | `PixelAt(x, y) int` | read | palette index, −1 if out of bounds |
 | `PainterOf(x, y) address` | read | last painter this season |
 | `InkOf(addr) int` | read | ink available now |
@@ -116,7 +130,7 @@ Palette: `0` ⬛ Slate (erase) · `1` ⬜ Chalk White · `2` 🟥 Brick Red · `
 Embedding the wall in another realm:
 
 ```go
-import "gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v1"
+import "gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v2"
 
 func Render(_ string) string {
 	return "## Our tavern's wall\n\n" + chalkwall.WallImage(4)
@@ -132,9 +146,9 @@ git clone --depth 1 --branch v1.8.0-rc.1 https://github.com/gnolang/gno.git && c
 go install ./gnovm/cmd/gno ./gno.land/cmd/gnokey ./contribs/gnodev   # or: make install
 
 cd /path/to/chalkwall
-gno test ./...                 # 42 tests, all passing
+gno test ./...                 # 49 tests, all passing
 ./scripts/run-local.sh         # gnodev on :26657, gnoweb on :8888
-open http://127.0.0.1:8888/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v1
+open http://127.0.0.1:8888/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v2
 ```
 
 To paint the demo art with several local accounts:
@@ -148,7 +162,7 @@ KEYS="dev1 dev2 dev3 …" REMOTE=127.0.0.1:26657 CHAINID=dev ./scripts/paint-art
 ```
 $ gno test ./...
 ok      ./packages/pixelgrid    (25 tests: grid, palette, svg, data-URI round trip, bucket, stamps, stroke parser)
-ok      ./realms/chalkwall      (17 tests: paint, stroke atomicity, validation, ink refill on block time,
+ok      ./realms/chalkwall-v2   (22 tests: paint, stroke atomicity, validation, ink refill on block time,
                                  provenance, leaderboard order, realms painting, bounded feed, seasons,
                                  every Render route, 404s, worst-case render stress)
 ```
@@ -157,14 +171,16 @@ All tests run on the real `gno` binary at v1.8.0-rc.1, and `gno lint ./...` is c
 
 ## Deploy to the testnet
 
-Both packages are live on Onyx (`onyx-1`), deployed from a testnet-only key with `scripts/deploy-testnet.sh`:
+All packages are live on Onyx (`onyx-1`), deployed from a testnet-only key (`scripts/deploy-testnet.sh` deploys v1; v2 and chalkbot use the same `gnokey maketx addpkg` call with `-pkgdir realms/chalkwall-v2` and `realms/chalkbot`):
 
 | Package | Path | Tx hash |
 |---|---|---|
 | `pixelgrid` | `gno.land/p/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/pixelgrid/v1` | `ocyfsjGpdDgodKPj5/4KIe66qOL+qphGzYu6uSdHCkc=` |
-| `chalkwall` | `gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v1` | `dQNHGFmjGBfXEvPTmcVhlpEnuRK3m714XXYVpWJv7W8=` |
+| `chalkwall` v2 | `gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v2` | `hjP0pBior9Jkv1MDdevV1sh+c7mtuCbXu0yD7LsVYMA=` |
+| `chalkbot` v1 | `gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkbot/v1` | `PpJLSQgUhYyVhgHgi2FsBGv6Lj9uEt23mu1jEEmxFdo=` |
+| `chalkwall` v1 | `gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v1` | `dQNHGFmjGBfXEvPTmcVhlpEnuRK3m714XXYVpWJv7W8=` |
 
-The inaugural mug on the live wall was painted with `scripts/paint-art-live.sh`, which waits for ink to refill between strokes. Package admission status: https://gpas.latest.testnets.gno.land/?path=gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v1
+The inaugural mug on the live wall was painted with `scripts/paint-art-live.sh`, which waits for ink to refill between strokes. Package admission status: https://gpas.latest.testnets.gno.land/?path=gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v2
 
 To deploy your own copy under another address (the Onyx faucet needs an hCaptcha, so fund it by hand at https://faucet.gno.land):
 
@@ -175,9 +191,9 @@ Username namespaces such as `gno.land/r/<name>` are not open yet. Anyone can dep
 
 ## Roadmap (Builder Retention milestones)
 
-- **Month 1:** mainnet deployment. Weekly themed seasons ("draw your project's logo") announced on X/Discord. An `r/…/chalkbot` example realm that paints through the API.
+- **Month 1:** mainnet deployment. Weekly themed seasons ("draw your project's logo") announced on X/Discord. More example realms like `chalkbot` (shipped in v2).
 - **Month 2:** a `pixelgrid/v2` with a larger palette and an indexed-color PNG/SVG export. Per-season leaderboards. Team ink pools, where a DAO or a project realm paints with a shared well.
-- **Month 3:** community commissions. A realm funds a mural, contributors earn badges, and finished seasons can be minted as GRC721 snapshots. Other projects import `pixelgrid` for avatars, banners and mini-games, which counts toward the adoption metric.
+- **Month 3:** community commissions. A realm funds a mural and contributors earn badges (finished seasons are already minted as GRC721 snapshots in v2). Other projects import `pixelgrid` for avatars, banners and mini-games, which counts toward the adoption metric.
 - **Months 4–6:** mobile-friendly tile sizes, a gnomcp/AI "paint this sketch" helper that turns an image into `Stroke` transactions, and live mural events with partner projects.
 
 ## License

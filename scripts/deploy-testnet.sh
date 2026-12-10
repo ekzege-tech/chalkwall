@@ -35,9 +35,11 @@ deploy() {
 
 deploy packages/pixelgrid
 sleep 8   # the testnet enables a new package a few seconds after addpkg
-deploy realms/chalkwall
+deploy realms/chalkwall-v2
+sleep 8
+deploy realms/chalkbot
 
-REALM=$(pkg_of realms/chalkwall)
+REALM=$(pkg_of realms/chalkwall-v2)
 echo
 echo "Live: https://onyx.testnets.gno.land/${REALM#gno.land/}"
 echo "Status (if a call fails right away): https://gpas.latest.testnets.gno.land/?path=$REALM"

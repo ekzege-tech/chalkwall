@@ -1,16 +1,18 @@
 # Submission checklist: Gnome Tavern Hackathon (DoraHacks)
 
+> Status 11 Dec 2026: BUIDL was submitted on 2 Dec (v1). v2 is deployed; update the BUIDL with docs/BUIDL_UPDATE.md (it can still be edited before judging).
+
 **Deadline: 18 Dec 2026, 11:00 Asia/Vladivostok** (= 18 Dec 2026, 01:00 UTC). Aim to submit by 17 Dec.
 DoraHacks account: `@nikynik6`. Page: https://dorahacks.io/hackathon/gnome-tavern/detail
 
 ## 1. Testnet deployment: DONE (Onyx, `onyx-1`)
 
-- Live URL: https://onyx.testnets.gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v1
-- Realm: `gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v1`, deploy tx `dQNHGFmjGBfXEvPTmcVhlpEnuRK3m714XXYVpWJv7W8=`
+- Live URL: https://onyx.testnets.gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v2
+- Realm: `gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v2`, deploy tx `dQNHGFmjGBfXEvPTmcVhlpEnuRK3m714XXYVpWJv7W8=`
 - Package: `gno.land/p/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/pixelgrid/v1`, deploy tx `ocyfsjGpdDgodKPj5/4KIe66qOL+qphGzYu6uSdHCkc=`
 - The deployer key stays outside the repo in `../.secrets/` (never commit it).
 - The live wall already has an inaugural pixel-art mug painted on-chain. Before submitting, paint a couple of pixels from Adena yourself so there is activity from a second address.
-- If the page ever 404s right after a redeploy, wait a minute: the testnet enables packages after review. Status: https://gpas.latest.testnets.gno.land/?path=gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v1
+- If the page ever 404s right after a redeploy, wait a minute: the testnet enables packages after review. Status: https://gpas.latest.testnets.gno.land/?path=gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v2
 
 ## 2. Push to GitHub (≈5 min)
 
@@ -18,7 +20,7 @@ DoraHacks account: `@nikynik6`. Page: https://dorahacks.io/hackathon/gnome-taver
 cd chalkwall
 gh repo create nikynik6/chalkwall --public --source . --remote origin --push
 # or: create an empty public repo on github.com, then
-git remote add origin https://github.com/nikynik6/chalkwall.git && git push -u origin main
+git remote add origin https://bitbucket.org/nikynik6/chalkwall.git && git push -u origin main
 ```
 
 Check that `.secrets/` and `.devkeys/` are **not** in the repo (they live outside it, and `.gitignore` covers them as well).
@@ -34,10 +36,10 @@ A ready captioned video is at `docs/chalkwall-demo.mp4` (about 2 min, silent wit
 | BUIDL name | **Chalkwall** (no "Gno" prefix ✔) |
 | Tagline / short description | A collaborative pixel wall that lives entirely on gno.land: click a square, sign a tx, your pixel is on-chain. |
 | Track / category | Demo / dApp (social, gnoweb-rendered) |
-| Testnet deployment link | `https://onyx.testnets.gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v1` |
-| Realm path | `gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v1` |
+| Testnet deployment link | `https://onyx.testnets.gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v2` |
+| Realm path | `gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v2` |
 | Package path | `gno.land/p/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/pixelgrid/v1` |
-| GitHub | `https://github.com/nikynik6/chalkwall` |
+| GitHub | `https://bitbucket.org/nikynik6/chalkwall` |
 | Demo video | YouTube/Loom link |
 | Deploy tx hashes | realm `dQNHGFmjGBfXEvPTmcVhlpEnuRK3m714XXYVpWJv7W8=`, package `ocyfsjGpdDgodKPj5/4KIe66qOL+qphGzYu6uSdHCkc=` |
 | Description | Paste the first sections of README.md ("Why it's fun…" + "How it works") |
