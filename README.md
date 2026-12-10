@@ -19,10 +19,10 @@ There is no frontend, indexer or backend. The whole app is one realm's `Render()
 | Deploy tx, realm v2 | `hjP0pBior9Jkv1MDdevV1sh+c7mtuCbXu0yD7LsVYMA=` |
 | Example realm built on top | [`chalkbot/v1`](https://onyx.testnets.gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkbot/v1), deploy tx `PpJLSQgUhYyVhgHgi2FsBGv6Lj9uEt23mu1jEEmxFdo=` |
 | Previous version (v1, still live) | [`chalkwall/v1`](https://onyx.testnets.gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v1), deploy tx `dQNHGFmjGBfXEvPTmcVhlpEnuRK3m714XXYVpWJv7W8=` |
-| Demo video | [`docs/chalkwall-demo.mp4`](docs/chalkwall-demo.mp4) (about 1:55, captioned) |
+| Demo video (v2) | [`docs/chalkwall-v2-demo.mp4`](docs/chalkwall-v2-demo.mp4) (1:20, 1080p, captioned, with music). The older v1 demo is [`docs/chalkwall-demo.mp4`](docs/chalkwall-demo.mp4) |
 | Toolchain verified | gno / gnodev / gnokey **v1.8.0-rc.1** (the version Onyx runs) |
 
-![Home](docs/screenshots/01-home.png)
+![Chalkwall v2 on Onyx](docs/screenshots/v2-01-home.png)
 
 ## Why it's fun, and why it fits gno.land
 
@@ -38,15 +38,17 @@ There is no frontend, indexer or backend. The whole app is one realm's `Render()
 - **`chalkbot/v1`, a realm that builds on Chalkwall.** It imports `chalkwall/v2`, paints with **its own ink well** (anyone can call `Tick`, the bot's ink is spent), and embeds the live wall with `WallImage`. This is the composability story running on-chain.
 - Tests: 22 realm tests for v2 (up from 17), 25 for `pixelgrid`, 2 for `chalkbot`. `gno lint` is clean.
 
-## Screenshots (local gnodev unless marked live)
+## Screenshots (live on Onyx, chalkwall/v2)
 
-| Tile editor: click a square → signed tx | Pre-filled `Paint` transaction |
+| The wall, rendered on-chain (live v2) | Tile editor: click a square, sign the tx (live v2) |
 |---|---|
-| ![Tile editor](docs/screenshots/02-tile-editor.png) | ![Prefilled tx](docs/screenshots/03-prefilled-tx.png) |
-| **Pixel provenance** | **Season archive (gallery)** |
-| ![Pixel](docs/screenshots/04-pixel.png) | ![Gallery](docs/screenshots/06-gallery.png) |
+| ![Wall v2](docs/screenshots/v2-01-home.png) | ![Tile editor v2](docs/screenshots/v2-02-tile-editor.png) |
+| **gno-form `Paint`** | **New: `Line` and `Rect` forms** |
+| ![Paint form v2](docs/screenshots/v2-03-gno-form-paint.png) | ![Line and Rect v2](docs/screenshots/v2-04-line-rect.png) |
+| **Season NFTs in the gallery** | **chalkbot, a realm built on the wall** |
+| ![Season NFT gallery v2](docs/screenshots/v2-05-season-nft-gallery.png) | ![chalkbot](docs/screenshots/v2-06-chalkbot.png) |
 
-The art in the screenshots (mug, gnome, "HI") was painted by 29 different local accounts in 33 `Stroke` transactions with `scripts/paint-art.sh`. The keeper then closed the season with `CloseSeason`.
+All six are headless-browser captures of the live Onyx pages (`scripts/video/capture_v2.mjs`). The v2 demo video is built from the same captures plus a terminal view of public tx hashes (`scripts/video/build_v2.py`, music from `scripts/video/music.py`). Older local-gnodev screenshots of v1 are still in `docs/screenshots/0*.png`.
 
 ## How it works
 
