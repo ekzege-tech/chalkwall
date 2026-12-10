@@ -12,7 +12,7 @@ https://onyx.testnets.gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkw
 - Reusable package: gno.land/p/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/pixelgrid/v1
 - Deploy txs: chalkwall/v2 `hjP0pBior9Jkv1MDdevV1sh+c7mtuCbXu0yD7LsVYMA=`, chalkbot/v1 `PpJLSQgUhYyVhgHgi2FsBGv6Lj9uEt23mu1jEEmxFdo=`, pixelgrid/v1 `ocyfsjGpdDgodKPj5/4KIe66qOL+qphGzYu6uSdHCkc=`
 
-**Code:** https://bitbucket.org/nikynik6/chalkwall (public, MIT; README has the API, architecture, measured gas and storage numbers)
+**Code:** https://github.com/ekzege-tech/chalkwall (public, MIT; README has the API, architecture, measured gas and storage numbers)
 
 **Demo video:** docs/chalkwall-demo.mp4 in the repo (also upload to YouTube/Loom and paste the link)
 
@@ -31,3 +31,5 @@ Chalkwall is a shared 64×64 pixel wall that runs entirely inside one gno.land r
 **Engineering notes.** Per-address ink (token bucket on block time) keeps the wall fair. Painting is atomic (validate, then take ink, then mutate). Repainting an existing pixel costs 0 bytes of new storage; per-pixel provenance is a compact tile-local byte stamp. The reusable `pixelgrid` package (tiled grid, SVG renderer, bucket, stroke parser) has no dependencies.
 
 **Retention plan.** Weekly themed seasons, each minted as an NFT; more example realms on top of `pixelgrid` and Chalkwall; mainnet deployment after the hackathon. See the Roadmap section of the README.
+
+**Live proof of the NFT flow:** season 1 ("Inaugural mug") was closed on Onyx, tx l8YPYZog5N3uulR2baMrOD3mEofyDNnsbjhA05ls0+g=; see gallery/1 on the v2 realm.

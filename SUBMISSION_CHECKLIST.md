@@ -20,7 +20,7 @@ DoraHacks account: `@nikynik6`. Page: https://dorahacks.io/hackathon/gnome-taver
 cd chalkwall
 gh repo create nikynik6/chalkwall --public --source . --remote origin --push
 # or: create an empty public repo on github.com, then
-git remote add origin https://bitbucket.org/nikynik6/chalkwall.git && git push -u origin main
+git remote add origin https://github.com/ekzege-tech/chalkwall.git && git push -u origin main
 ```
 
 Check that `.secrets/` and `.devkeys/` are **not** in the repo (they live outside it, and `.gitignore` covers them as well).
@@ -39,7 +39,7 @@ A ready captioned video is at `docs/chalkwall-demo.mp4` (about 2 min, silent wit
 | Testnet deployment link | `https://onyx.testnets.gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v2` |
 | Realm path | `gno.land/r/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/chalkwall/v2` |
 | Package path | `gno.land/p/g1y3w3f3q6suy5wuf0lsk8gv89uh60ds5qtkqu0d/pixelgrid/v1` |
-| GitHub | `https://bitbucket.org/nikynik6/chalkwall` |
+| GitHub | `https://github.com/ekzege-tech/chalkwall` |
 | Demo video | YouTube/Loom link |
 | Deploy tx hashes | realm `dQNHGFmjGBfXEvPTmcVhlpEnuRK3m714XXYVpWJv7W8=`, package `ocyfsjGpdDgodKPj5/4KIe66qOL+qphGzYu6uSdHCkc=` |
 | Description | Paste the first sections of README.md ("Why it's fun…" + "How it works") |
